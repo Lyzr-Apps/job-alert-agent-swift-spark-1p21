@@ -1,0 +1,34 @@
+{
+  "agent_name": "Notification Formatter Agent",
+  "agent_id": "699ecbc60c8cf263f9585edb",
+  "description": "Formats filtered and structured job listings into clean, readable WhatsApp messages with proper sections, icons for scannability, and direct application links. Batches multiple jobs into a single digest message.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "formatted_messages": [
+      {
+        "message_number": "number",
+        "content": "string",
+        "character_count": "number",
+        "jobs_included": "number"
+      }
+    ],
+    "total_messages": "number",
+    "total_jobs_formatted": "number",
+    "digest_summary": "string"
+  },
+  "example_response": {
+    "formatted_messages": [
+      {
+        "message_number": 0,
+        "content": "sample string",
+        "character_count": 0,
+        "jobs_included": 0
+      }
+    ],
+    "total_messages": 0,
+    "total_jobs_formatted": 0,
+    "digest_summary": "sample string"
+  }
+}

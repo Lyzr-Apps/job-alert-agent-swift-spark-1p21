@@ -1,0 +1,70 @@
+{
+  "agent_name": "Job Monitor Coordinator",
+  "agent_id": "699ecbe0dab8d102ca15787d",
+  "description": "Coordinates the end-to-end job monitoring pipeline: delegates web search to Job Discovery Agent, filtering/structuring to Job Filter & Structurer Agent, and notification formatting to Notification Formatter Agent. Aggregates the final WhatsApp-ready output.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "pipeline_status": "string",
+    "jobs_discovered": "number",
+    "jobs_after_filtering": "number",
+    "formatted_messages": [
+      {
+        "message_number": "number",
+        "content": "string",
+        "character_count": "number",
+        "jobs_included": "number"
+      }
+    ],
+    "filtered_jobs": [
+      {
+        "job_title": "string",
+        "company_name": "string",
+        "location": "string",
+        "experience_required": "string",
+        "key_skills": [
+          "string"
+        ],
+        "job_description_summary": "string",
+        "full_job_description": "string",
+        "application_link": "string",
+        "company_size_verified": "boolean",
+        "match_score": "number"
+      }
+    ],
+    "digest_summary": "string",
+    "next_scan_info": "string"
+  },
+  "example_response": {
+    "pipeline_status": "sample string",
+    "jobs_discovered": 0,
+    "jobs_after_filtering": 0,
+    "formatted_messages": [
+      {
+        "message_number": 0,
+        "content": "sample string",
+        "character_count": 0,
+        "jobs_included": 0
+      }
+    ],
+    "filtered_jobs": [
+      {
+        "job_title": "sample string",
+        "company_name": "sample string",
+        "location": "sample string",
+        "experience_required": "sample string",
+        "key_skills": [
+          "sample string"
+        ],
+        "job_description_summary": "sample string",
+        "full_job_description": "sample string",
+        "application_link": "sample string",
+        "company_size_verified": false,
+        "match_score": 0
+      }
+    ],
+    "digest_summary": "sample string",
+    "next_scan_info": "sample string"
+  }
+}

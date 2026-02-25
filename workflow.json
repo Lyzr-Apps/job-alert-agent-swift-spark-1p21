@@ -1,0 +1,98 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Scheduled Trigger (Every 6 Hours)",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Job Monitor Coordinator",
+        "nodeCategory": "agent",
+        "agent_id": "699ecbe0dab8d102ca15787d"
+      },
+      {
+        "id": "discovery_agent",
+        "type": "Agent",
+        "label": "Job Discovery Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699ecbc50c8cf263f9585ed9"
+      },
+      {
+        "id": "filter_agent",
+        "type": "Agent",
+        "label": "Job Filter & Structurer Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699ecbc6584a4aa6870f9b8d"
+      },
+      {
+        "id": "formatter_agent",
+        "type": "Agent",
+        "label": "Notification Formatter Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699ecbc60c8cf263f9585edb"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "WhatsApp Digest Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "manager_agent" },
+      { "source": "manager_agent", "target": "discovery_agent" },
+      { "source": "manager_agent", "target": "filter_agent" },
+      { "source": "manager_agent", "target": "formatter_agent" },
+      { "source": "manager_agent", "target": "output_node" }
+    ]
+  },
+  "agents": {
+    "manager_agent": {
+      "agent_id": "699ecbe0dab8d102ca15787d",
+      "name": "Job Monitor Coordinator",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "role": "manager",
+      "managed_agents": [
+        "699ecbc50c8cf263f9585ed9",
+        "699ecbc6584a4aa6870f9b8d",
+        "699ecbc60c8cf263f9585edb"
+      ]
+    },
+    "discovery_agent": {
+      "agent_id": "699ecbc50c8cf263f9585ed9",
+      "name": "Job Discovery Agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "role": "sub-agent"
+    },
+    "filter_agent": {
+      "agent_id": "699ecbc6584a4aa6870f9b8d",
+      "name": "Job Filter and Structurer Agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.1,
+      "role": "sub-agent"
+    },
+    "formatter_agent": {
+      "agent_id": "699ecbc60c8cf263f9585edb",
+      "name": "Notification Formatter Agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "role": "sub-agent"
+    }
+  },
+  "schedule": {
+    "schedule_id": "699ecbe6399dfadeac39706d",
+    "cron_expression": "0 2,8,14,20 * * *",
+    "timezone": "Asia/Kolkata",
+    "is_active": false
+  }
+}

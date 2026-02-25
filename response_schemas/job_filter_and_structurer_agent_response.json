@@ -1,0 +1,62 @@
+{
+  "agent_name": "Job Filter and Structurer Agent",
+  "agent_id": "699ecbc6584a4aa6870f9b8d",
+  "description": "Receives raw job listings, applies strict filters (company size 50-500, 0-2 years experience, excludes Lead/Manager/Principal/Senior titles), extracts structured data, and removes duplicates.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "filtered_jobs": [
+      {
+        "job_title": "string",
+        "company_name": "string",
+        "location": "string",
+        "experience_required": "string",
+        "key_skills": ["string"],
+        "job_description_summary": "string",
+        "full_job_description": "string",
+        "application_link": "string",
+        "company_size_verified": "boolean",
+        "match_score": "number"
+      }
+    ],
+    "filter_summary": "string",
+    "total_input": "number",
+    "total_passed": "number",
+    "total_rejected": "number",
+    "rejection_reasons": {
+      "experience_mismatch": "number",
+      "title_excluded": "number",
+      "location_mismatch": "number",
+      "irrelevant_role": "number",
+      "duplicate": "number"
+    }
+  },
+  "example_response": {
+    "filtered_jobs": [
+      {
+        "job_title": "sample string",
+        "company_name": "sample string",
+        "location": "sample string",
+        "experience_required": "sample string",
+        "key_skills": ["sample string"],
+        "job_description_summary": "sample string",
+        "full_job_description": "sample string",
+        "application_link": "sample string",
+        "company_size_verified": false,
+        "match_score": 0
+      }
+    ],
+    "filter_summary": "sample string",
+    "total_input": 0,
+    "total_passed": 0,
+    "total_rejected": 0,
+    "rejection_reasons": {
+      "experience_mismatch": 0,
+      "title_excluded": 0,
+      "location_mismatch": 0,
+      "irrelevant_role": 0,
+      "duplicate": 0
+    }
+  }
+}

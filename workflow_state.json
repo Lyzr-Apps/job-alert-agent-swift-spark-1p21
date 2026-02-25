@@ -1,0 +1,59 @@
+{
+  "agents": {
+    "job_discovery_agent": {
+      "agent_id": "699ecbc50c8cf263f9585ed9",
+      "name": "Job Discovery Agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "role": "sub-agent",
+      "response_schema_file": "response_schemas/job_discovery_agent_response.json"
+    },
+    "job_filter_and_structurer_agent": {
+      "agent_id": "699ecbc6584a4aa6870f9b8d",
+      "name": "Job Filter and Structurer Agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.1,
+      "role": "sub-agent",
+      "response_schema_file": "response_schemas/job_filter_and_structurer_agent_response.json"
+    },
+    "notification_formatter_agent": {
+      "agent_id": "699ecbc60c8cf263f9585edb",
+      "name": "Notification Formatter Agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "role": "sub-agent",
+      "response_schema_file": "response_schemas/notification_formatter_agent_response.json"
+    },
+    "job_monitor_coordinator": {
+      "agent_id": "699ecbe0dab8d102ca15787d",
+      "name": "Job Monitor Coordinator",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "role": "manager",
+      "managed_agents": [
+        "699ecbc50c8cf263f9585ed9",
+        "699ecbc6584a4aa6870f9b8d",
+        "699ecbc60c8cf263f9585edb"
+      ],
+      "response_schema_file": "response_schemas/job_monitor_coordinator_response.json"
+    }
+  },
+  "schedules": {
+    "job_monitor_schedule": {
+      "schedule_id": "699ecbe6399dfadeac39706d",
+      "agent_id": "699ecbe0dab8d102ca15787d",
+      "cron_expression": "0 2,8,14,20 * * *",
+      "timezone": "Asia/Kolkata",
+      "message": "Run the complete job monitoring pipeline with default preferences. Search for entry-level AI/ML/Data Science jobs in Jaipur, Indore, Ahmedabad, Bangalore, and Pune. Filter for 0-2 years experience, company size 50-500. Format results as a WhatsApp digest.",
+      "is_active": false,
+      "max_retries": 2,
+      "retry_delay": 300
+    }
+  },
+  "primary_agent_id": "699ecbe0dab8d102ca15787d",
+  "primary_schedule_id": "699ecbe6399dfadeac39706d"
+}
